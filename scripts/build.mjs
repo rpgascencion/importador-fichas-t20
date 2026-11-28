@@ -69,11 +69,16 @@ export async function planImport(F) {
 	plan.classPowers = [];
 	for (const c of plan.classes) {
 		// 1) poderes marcados pelo classes-extras-t20 com a classe e o nível (têm prioridade: são os mantidos à mão)
+		let temExtra = false;
 		for (const e of index) {
 			const f = e.flags?.["classes-extras-t20"];
-			if (e.type === "poder" && f?.classe && norm(f.classe) === norm(c.entry.name) && Number(f.nivel) <= c.nivel && !plan.classPowers.some((x) => x.uuid === e.uuid)) plan.classPowers.push(e);
+			if (e.type === "poder" && f?.classe && norm(f.classe) === norm(c.entry.name)) {
+				temExtra = true;
+				if (Number(f.nivel) <= c.nivel && !plan.classPowers.some((x) => x.uuid === e.uuid)) plan.classPowers.push(e);
+			}
 		}
-		// 2) tabela de habilidades das classes dos livros (mesmo nome e mesma classe); nome já coberto pelo passo 1 não repete
+		if (temExtra) continue;
+		// 2) tabela de habilidades das classes dos livros (mesmo nome e mesma classe); só roda se o classes-extras-t20 não cobre a classe
 		for (const [nomeHab, nivelHab] of HABILIDADES_CLASSE[norm(c.entry.name)] ?? []) {
 			if (nivelHab > c.nivel || plan.classPowers.some((x) => x.n === norm(nomeHab) && (!x.subtipo || norm(x.subtipo) === norm(c.entry.name)))) continue;
 			const alvo = index.find((e) => e.type === "poder" && e.n === norm(nomeHab) && norm(e.subtipo) === norm(c.entry.name));   // mesmo nome e mesma classe

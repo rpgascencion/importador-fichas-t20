@@ -93,3 +93,7 @@ Com o **T20 Hayd Itens Superiores e Mágicos** ativo, as melhorias, encantos e m
 
 ## v0.6.8
 - Tamanho da arma no nome ("Machado de batalha Grande"): Minúsculo –1 passo de dano, Grande e Enorme +1, Colossal +2 (Livro Básico, cap. 1); Pequeno não muda. A penalidade de ataque (–5, ou –2 com Empunhadura Poderosa) e o espaço ficam anotados na descrição da arma, pois dependem de quem empunha.
+
+## v0.6.10
+- Quando o módulo `classes-extras-t20` já fornece as habilidades fixas de uma classe (ex.: **Místico** da Dragão Brasil #233), o importador não roda mais a tabela legada da DB #199 para essa classe — evitando misturar `Afinidade`, `Ataque Elemental` e `Magias` do `suplementos-de-arton` com as habilidades novas da DB #233. Se o `classes-extras-t20` estiver desativado, a tabela do `suplementos-de-arton` continua funcionando normalmente como fallback.
+
